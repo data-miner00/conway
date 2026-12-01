@@ -1,0 +1,8 @@
+#ifndef METHUSELAHS_H
+#define METHUSELAHS_H
+#include "../life.h"
+
+void random_rpentomino(Grid *grid, int count);
+void specific_rpentomino(Grid *grid, int x, int y);
+
+#endif // METHUSELAHS_H

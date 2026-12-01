@@ -32,6 +32,7 @@ add_executable(
   src/pattern/still.c
   src/pattern/oscillator.c
   src/pattern/spaceship.c
+  src/pattern/methuselahs.c
 )
 
 target_include_directories(

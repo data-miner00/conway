@@ -1,5 +1,5 @@
 #include "life.h"
-#include "pattern/spaceship.h"
+#include "pattern/methuselahs.h"
 #include <ncurses.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -102,7 +102,7 @@ int main(int argc, char *argv[]) {
     }
 
     // grid_fill_random(grid, 20);
-    random_heavyweight_spaceship(grid, 40);
+    random_rpentomino(grid, 1);
 
     while (true) {
         erase();
