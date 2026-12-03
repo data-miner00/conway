@@ -56,6 +56,20 @@ To reset the build, remove it and rebuild.
 rm -rf build && make build
 ```
 
+## With Zig
+
+1. Build and run
+
+```
+zig build run
+```
+
+2. Format
+
+```
+zig build format
+```
+
 ## Links
 
 - [Conway's Game of Life Simulator & Patterns](https://www.gameoflifelab.com/))
