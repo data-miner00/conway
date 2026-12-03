@@ -8,4 +8,7 @@ void specific_rpentomino(Grid *grid, int x, int y);
 void random_diehard(Grid *grid, int count);
 void specific_diehard(Grid *grid, int x, int y);
 
+void random_acorn(Grid *grid, int count);
+void specific_acorn(Grid *grid, int x, int y);
+
 #endif // METHUSELAHS_H
