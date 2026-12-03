@@ -51,10 +51,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
     - [ ] M6a-2: `r` refills the ncurses board, only while paused (user's choice). Done when
           each `r` while paused gives a new board, `r` does nothing while running, and two runs
           of the program give different boards.
+    - [x] M6b (the user's own step): pattern library in `src/pattern/` (`still`, `oscillator`,
+          `spaceship`, `methuselahs`). Each pattern has `specific_<name>(grid, x, y)`, which
+          places it with its top-left corner at (x, y), and `random_<name>(grid, count)`.
 - **Current milestone / where we left off:** M1 to M5c done; `test_life` and `test_step` pass.
   `print_grid` refactored: one `mvaddch`, a `chtype ch`, a `bool is_hovering`, `const`
   parameters (reviewed: correct). M5d-1 done: `grid_create(COLS, LINES)` after `initscr()`,
-  the glider in `populate_initial_cells()`, failure path `endwin()` then `stderr`; all three
+  failure path `endwin()` then `stderr`; all three
   done checks passed. Highlight mode added by the user: `v` (only while paused) toggles it, and
   while it is on every cursor move toggles the cell it lands on. M5d-2 done (user's choice:
   two rows, not one): grid is `LINES - 2` tall, short help text on row `LINES - 2`, status +
@@ -64,7 +67,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   `init_pair` calls sit inside `if (has_colors())`; live cells get a random pair from 1 to 3
   (blue/green/red, background `-1`) each time they are drawn; the loop uses `erase()` instead of
   `clear()`, which fixed the flicker. Builds without warnings.
-  **M1 to M5 are done. M6 started with random fill: M6a-1 done, M6a-2 (`r` key) is next.**
+  **M1 to M5 are done. In M6, M6a-1 and M6b are done; M6a-2 (`r` key) is next.** The starting
+  pattern is chosen by editing one `random_...` call in `main_ncurses.c` and rebuilding.
   `grid_fill_random` in `life.c` uses `rand() % 100 < percent` with `grid_set` in an
   `if`/`else` (first try had `r > percent`, found by reasoning through 0/25/100 by hand);
   `test_random` passes. Optional suggestion offered: the `if`/`else` can be one `grid_set`
@@ -90,7 +94,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   parameters, colour pairs and `COLOR_BLACK` being palette slot 0 (gray in Catppuccin),
   `use_default_colors()` with `-1`, `clear()` (full repaint, flickers) vs `erase()`,
   `rand() % 100` and checking a condition by hand at the edge values.
-- **Open / optional:** offered, not yet accepted: `-Wall -Wextra` on the `Conway` and
+- **Open / optional:** raised as a bug, not yet answered: the `random_...` functions for the
+  three larger spaceships, the pentadecathlon and the r-pentomino use a range that does not match
+  the pattern's size, so some land partly off the board and are cut off. Offered, not yet accepted: `-Wall -Wextra` on the `Conway` and
   `ConwayNcurses` targets. `main.c` tidy-ups: the print/read/quit block is duplicated before the
   loop; the screen clear does not move the cursor home. On the 20x10 grid the glider settles
   into a 2x2 block at the bottom edge after ~6 s; correct with dead edges, not a bug. From the

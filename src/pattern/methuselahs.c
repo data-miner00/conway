@@ -21,3 +21,26 @@ void specific_rpentomino(Grid *grid, int x, int y) {
     grid_set(grid, x + 1, y + 1, true);
     grid_set(grid, x + 1, y + 2, true);
 }
+
+void random_diehard(Grid *grid, int count) {
+    for (int i = 0; i < count; i++) {
+        int x = rand() % grid->width;
+        int y = rand() % grid->height;
+        specific_diehard(grid, x, y);
+    }
+}
+
+void specific_diehard(Grid *grid, int x, int y) {
+    if (grid->width < 8 || grid->height < 3) {
+        return;
+    }
+
+    grid_set(grid, x + 0, y + 1, true);
+    grid_set(grid, x + 1, y + 1, true);
+    grid_set(grid, x + 1, y + 2, true);
+
+    grid_set(grid, x + 6, y + 0, true);
+    grid_set(grid, x + 5, y + 2, true);
+    grid_set(grid, x + 6, y + 2, true);
+    grid_set(grid, x + 7, y + 2, true);
+}
