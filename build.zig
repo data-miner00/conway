@@ -106,6 +106,47 @@ pub fn build(b: *std.Build) void {
     const runCliStep = b.step("run-cli", "Run the CLI app");
     runCliStep.dependOn(&runCliCmd.step);
 
+    // Testing, compile with gcc as zig does not support ASAN yet
+    const testFiles = [_][]const u8{
+        "tests/test_life.c",
+        "tests/test_step.c",
+        "tests/test_random.c",
+    };
+
+    const testStep = b.step("test", "Run tests");
+
+    for (testFiles) |testFile| {
+        const name = std.fs.path.stem(testFile);
+
+        const compileTest = b.addSystemCommand(&.{
+            "gcc",
+            "-std=gnu17",
+            "-Wall",
+            "-Wextra",
+            "-Wpedantic",
+            "-g",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+        });
+        compileTest.setName(b.fmt("compile {s}", .{name}));
+        compileTest.addPrefixedDirectoryArg("-I", b.path("src"));
+        compileTest.addFileArg(b.path(testFile));
+        for (logicFiles) |logicFile| {
+            compileTest.addFileArg(b.path(logicFile));
+        }
+
+        for (cHeaderFiles) |headerFile| {
+            compileTest.addFileInput(b.path(headerFile));
+        }
+        compileTest.addArg("-o");
+        const testExe = compileTest.addOutputFileArg(name);
+
+        const runTest = std.Build.Step.Run.create(b, b.fmt("run {s}", .{name}));
+        runTest.addFileArg(testExe);
+        runTest.expectExitCode(0);
+        testStep.dependOn(&runTest.step);
+    }
+
     // Formatting
     const formatZig = b.addFmt(.{
         .paths = &zigFiles,
