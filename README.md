@@ -58,13 +58,19 @@ rm -rf build && make build
 
 ## With Zig
 
-1. Build and run
+1. Build and run TUI
 
 ```
 zig build run
 ```
 
-2. Format
+2. Build and run CLI
+
+```
+zig build run-cli
+```
+
+3. Format
 
 ```
 zig build format
