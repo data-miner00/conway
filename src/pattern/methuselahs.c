@@ -68,3 +68,25 @@ void specific_acorn(Grid *grid, int x, int y) {
     grid_set(grid, x + 5, y + 2, true);
     grid_set(grid, x + 6, y + 2, true);
 }
+
+void random_bheptomino(Grid *grid, int count) {
+    for (int i = 0; i < count; i++) {
+        int x = rand() % (grid->width - 5);
+        int y = rand() % (grid->height - 4);
+        specific_bheptomino(grid, x, y);
+    }
+}
+
+void specific_bheptomino(Grid *grid, int x, int y) {
+    if (grid->width < 4 || grid->height < 3) {
+        return;
+    }
+
+    grid_set(grid, x + 1, y + 0, true);
+    grid_set(grid, x + 2, y + 0, true);
+    grid_set(grid, x + 3, y + 0, true);
+    grid_set(grid, x + 0, y + 1, true);
+    grid_set(grid, x + 1, y + 1, true);
+    grid_set(grid, x + 2, y + 1, true);
+    grid_set(grid, x + 1, y + 2, true);
+}
