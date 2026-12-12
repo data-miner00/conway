@@ -102,7 +102,7 @@ int main(int argc, char *argv[]) {
     }
 
     // grid_fill_random(grid, 20);
-    random_bheptomino(grid, 2);
+    random_herschel(grid, 2);
 
     while (true) {
         erase();

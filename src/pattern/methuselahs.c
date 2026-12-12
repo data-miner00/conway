@@ -90,3 +90,25 @@ void specific_bheptomino(Grid *grid, int x, int y) {
     grid_set(grid, x + 2, y + 1, true);
     grid_set(grid, x + 1, y + 2, true);
 }
+
+void random_herschel(Grid *grid, int count) {
+    for (int i = 0; i < count; i++) {
+        int x = rand() % (grid->width - 4);
+        int y = rand() % (grid->height - 5);
+        specific_herschel(grid, x, y);
+    }
+}
+
+void specific_herschel(Grid *grid, int x, int y) {
+    if (grid->width < 3 || grid->height < 4) {
+        return;
+    }
+
+    grid_set(grid, x + 0, y + 0, true);
+    grid_set(grid, x + 0, y + 1, true);
+    grid_set(grid, x + 0, y + 2, true);
+    grid_set(grid, x + 1, y + 1, true);
+    grid_set(grid, x + 2, y + 1, true);
+    grid_set(grid, x + 2, y + 2, true);
+    grid_set(grid, x + 2, y + 3, true);
+}
