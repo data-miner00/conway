@@ -76,6 +76,22 @@ zig build run-cli
 zig build format
 ```
 
+## With Meson
+
+Builds the ncurses (TUI) frontend only.
+
+```
+meson setup builddir
+meson compile -C builddir
+./builddir/conway
+```
+
+Or
+
+```
+make clean && make run-meson
+```
+
 ## Links
 
-- [Conway's Game of Life Simulator & Patterns](https://www.gameoflifelab.com/))
+- [Conway's Game of Life Simulator & Patterns](https://www.gameoflifelab.com/)

@@ -134,7 +134,8 @@ finished code.
 
 ## Commands
 
-`Makefile` is just a command runner over CMake (build dir: `build/`).
+`Makefile` is just a command runner, mainly over CMake (build dir: `build/`), plus two Meson
+targets (build dir: `builddir/`).
 
 | Task | Command |
 |---|---|
@@ -145,8 +146,17 @@ finished code.
 | Run a single test | `cd build && ctest -R <test_name> --output-on-failure` or `./build/tests/<test_name>` |
 | Format all `.c`/`.h` | `make format` |
 | Check formatting (CI does this) | `make format-check` |
+| Build / run the ncurses frontend with Meson | `make build-meson` / `make run-meson` (`./builddir/conway`) |
+| Delete both build dirs | `make clean` |
 
-Requires `cmake`, `libncurses-dev`, and `clang-format`. CI (`.github/workflows/ci.yml`) runs
+Alternative build systems, kept alongside CMake (CMake is what CI uses):
+- **Meson** (`meson.build`): only the ncurses frontend (`conway`), no CLI and no tests yet
+  (the user's choice, for now). ncurses comes from `dependency('curses')`.
+- **Zig** (`build.zig`): `zig build run` (ncurses), `zig build run-cli`, `zig build test` (compiles
+  the tests with `gcc` because Zig has no ASan), `zig build format` / `format-check`.
+
+Requires `cmake`, `libncurses-dev`, and `clang-format` (plus `meson`/`ninja` or `zig` for the
+alternative builds; `nix-shell` provides all of them). CI (`.github/workflows/ci.yml`) runs
 format-check → configure → build → ctest; unformatted code fails CI.
 `compile_commands.json` is exported into `build/` for clangd.
 
@@ -159,9 +169,10 @@ If the ncurses program exits uncleanly and the terminal is garbled, run `reset` 
   - `src/main.c` — plain stdio loop (`getchar`, `q` quits) → `Conway` executable.
   - `src/main_ncurses.c` — ncurses loop (`initscr`/`cbreak`/`noecho`/`keypad`, redraw each
     iteration, `q` quits, `endwin` on exit) → `ConwayNcurses` executable.
-- **Adding a new logic module requires editing CMake in up to three places:** add the `.c` to the
-  `Conway` executable, to `ConwayNcurses`, and to any
-  test executable that exercises it.
+- **Adding a new logic module requires editing every build file:** in CMake, add the `.c` to the
+  `Conway` executable, to `ConwayNcurses`, and to any test executable that exercises it; in
+  `meson.build`, add it to the `conway` executable; in `build.zig`, add the `.c` to `logicFiles`
+  and the `.h` to `cHeaderFiles`.
 - **Tests** (`tests/`): each test is a standalone executable with its own `main()` using
   `assert()`, compiled together with the needed `src/*.c` files and registered via `add_test` in
   `tests/CMakeLists.txt` (currently `test_life`, `test_step` and `test_random`). No test framework. Test logic
